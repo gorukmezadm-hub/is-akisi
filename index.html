@@ -265,7 +265,7 @@ function detay(d) {
     let h = zincir.length ? '<div class="yol">' + kac(zincir.join("  ›  ")) + "</div>" : "";
     h += "<h2>" + kac(doldur(d.baslik)) + "</h2>" + icerik(d.satirlar);
     if (d.cocuklar.length) h += '<div class="ipucu">Sonraki sütundan seçin: ' + kac(doldur(d.soru || "Seçin")) + "</div>";
-    else if (!d.satirlar.some(s => s.trim())) h += '<div style="color:var(--gri)">Bu bölüm henüz boş. Yusuf\'a sorun.</div>';
+    else if (!d.satirlar.some(s => s.trim())) h += '<div style="color:var(--gri)">Bu bölüm henüz boş.</div>';
     el.innerHTML = h;
   }
   $("detayKap").scrollTop = 0;
