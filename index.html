@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>İş Akışı</title>
+<link rel="icon" href="favicon.ico">
+<style>
+  :root { --kirmizi:#E41E26; --koyu:#1D1D1F; --gri:#86868B; --mavi:#0A58CA; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; }
+  body { font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif; color:var(--koyu);
+         background:linear-gradient(#F8F8FB,#ECECF2); display:flex; flex-direction:column; }
+  header { background:#fff; padding:14px 26px; display:flex; align-items:center; gap:18px; box-shadow:0 3px 24px rgba(0,0,0,.07); z-index:2; }
+  header img { height:34px; }
+  header .ayrac { width:1px; height:30px; background:#E5E5EA; }
+  header .baslik { flex:1; }
+  header h1 { margin:0; font-size:22px; font-weight:600; }
+  header .alt { font-size:13px; color:var(--gri); }
+  .dugme { border:0; border-radius:17px; padding:8px 18px; font:600 13px inherit; font-family:inherit; cursor:pointer; background:#EDEDF1; color:var(--koyu); }
+  .dugme:hover { opacity:.85; }
+  .dugme.kirmizi { background:var(--kirmizi); color:#fff; }
+  main { flex:1; display:flex; min-height:0; }
+  #kolonlar { display:flex; gap:22px; padding:24px 4px 24px 26px; overflow:auto; flex:0 1 auto; max-width:calc(100% - 380px); }
+  .kolon { width:250px; flex:0 0 250px; }
+  .soru { font-size:14px; font-weight:600; color:#6E6E73; margin:0 0 12px 2px; }
+  .btn { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; text-align:left;
+         font:600 15px inherit; font-family:inherit; color:var(--koyu); cursor:pointer; margin:0 0 12px;
+         padding:13px 12px 12px 16px; border-radius:12px; border:1px solid #C9C9CF; border-bottom-width:4px;
+         background:linear-gradient(#FFFFFF,#ECECF1); box-shadow:0 2px 8px rgba(0,0,0,.10);
+         transition:transform .12s, box-shadow .12s, background .12s; }
+  .btn .ok { font-size:22px; color:#AEAEB2; line-height:1; }
+  .btn.onizleme, .btn:hover { background:linear-gradient(#FFFFFF,#FFECEC); border-color:#E9A3A6; transform:translateY(-2px); box-shadow:0 5px 16px rgba(0,0,0,.16); }
+  .btn.onizleme .ok, .btn:hover .ok { color:var(--kirmizi); }
+  .btn:active { transform:translateY(2px); }
+  .btn.aktif, .btn.aktif:hover { background:linear-gradient(#F2474E,#C3161D); border-color:#8E0F14; color:#fff; transform:translateY(1px); box-shadow:0 3px 14px rgba(228,30,38,.35); }
+  .btn.aktif .ok { color:#fff; }
+  #detayKap { flex:1; min-width:340px; margin:20px 24px 8px 8px; background:#fff; border:1px solid #E5E5EA; border-radius:16px;
+              box-shadow:0 3px 20px rgba(0,0,0,.06); overflow:auto; }
+  #detay { padding:26px 30px; max-width:900px; font-size:15px; line-height:1.5; }
+  #detay h2 { font-size:26px; margin:0 0 12px; }
+  .yol { font-size:13px; color:var(--gri); margin-bottom:4px; }
+  .adim { display:flex; gap:12px; margin:4px 0 8px; }
+  .adim .no { flex:0 0 28px; height:28px; border-radius:14px; background:var(--kirmizi); color:#fff; font-weight:600; font-size:13px;
+              display:flex; align-items:center; justify-content:center; }
+  .adim .m { padding-top:3px; }
+  .madde { display:flex; gap:8px; margin:2px 0 3px 4px; }
+  .madde::before { content:"•"; color:var(--kirmizi); font-weight:700; }
+  .uyari { background:#FFF6DD; border-left:4px solid #F2C94C; border-radius:8px; padding:10px 14px; margin:8px 0 10px; color:#5C4300; }
+  table { width:100%; border-collapse:collapse; margin:6px 0 10px; border:1px solid #E5E5EA; border-radius:10px; overflow:hidden; font-size:14px; }
+  th, td { text-align:left; padding:8px 12px; border-bottom:1px solid #E5E5EA; }
+  th { background:#F5F5F7; color:#48484A; }
+  .kopya { display:inline-block; background:#EAF3FF; border:1px solid #B9D6FF; color:var(--mavi); font-weight:600; border-radius:6px; padding:0 7px; cursor:pointer; }
+  .eksik { display:inline-block; background:#FFEFD6; color:#9A5200; font-weight:600; font-size:13px; border-radius:6px; padding:0 6px; }
+  .ipucu { color:var(--mavi); font-weight:600; margin-top:10px; }
+  .bos { height:8px; }
+  footer { font-size:12px; color:var(--gri); padding:4px 30px 12px; }
+  footer.hata { color:var(--kirmizi); }
+  /* giris */
+  #giris { position:fixed; inset:0; background:linear-gradient(#F8F8FB,#ECECF2); display:none; align-items:center; justify-content:center; z-index:10; }
+  #giris .kart { background:#fff; border-radius:18px; padding:34px 36px; width:360px; box-shadow:0 6px 30px rgba(0,0,0,.10); text-align:center; }
+  #giris input { width:100%; font:16px inherit; font-family:inherit; padding:11px 14px; border:1px solid #D1D1D6; border-radius:10px; margin:16px 0 12px; }
+  #giris .dugme { width:100%; padding:11px; font-size:15px; }
+  #girisHata { color:var(--kirmizi); font-size:13px; min-height:18px; margin-top:10px; }
+  @media (max-width: 800px) {
+    main { flex-direction:column; overflow:auto; }
+    #kolonlar { max-width:none; flex-wrap:nowrap; }
+    #detayKap { margin:0 12px 12px; min-width:0; overflow:visible; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="" onerror="this.style.display='none';document.querySelector('header .ayrac').style.display='none'">
+  <div class="ayrac"></div>
+  <div class="baslik"><h1>İş Akışı</h1><div class="alt">Adım adım ne yapılacağını gösterir</div></div>
+  <button class="dugme" id="geriBtn">‹&nbsp; Geri</button>
+  <button class="dugme" id="basaBtn">Başa dön</button>
+</header>
+<main>
+  <div id="kolonlar"></div>
+  <div id="detayKap"><div id="detay">Bilgiler yükleniyor...</div></div>
+</main>
+<footer id="durum"></footer>
+
+<div id="giris">
+  <form class="kart" id="girisForm">
+    <img src="logo.png" alt="" style="height:38px" onerror="this.remove()">
+    <h2 style="margin:14px 0 2px;font-size:22px">İş Akışı</h2>
+    <div style="color:var(--gri);font-size:14px">Devam etmek için şifreyi girin</div>
+    <input type="password" id="sifre" autocomplete="current-password" placeholder="Şifre" autofocus>
+    <button class="dugme kirmizi" type="submit">Giriş</button>
+    <div id="girisHata"></div>
+  </form>
+</div>
+
+<script>
+"use strict";
+const SIFRE_ANAHTARI = "isAkisiSifre";
+let kok = null, degerler = {}, secili = [];
+const $ = (id) => document.getElementById(id);
+
+// ---------- veri ----------
+function b64(s) { return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
+async function coz(paket, sifre) {
+  const temel = await crypto.subtle.importKey("raw", new TextEncoder().encode(sifre), "PBKDF2", false, ["deriveKey"]);
+  const anahtar = await crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt: b64(paket.salt), iterations: paket.iter, hash: "SHA-256" },
+    temel, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  const acik = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(paket.iv) }, anahtar, b64(paket.veri));
+  return new TextDecoder().decode(acik);
+}
+async function yukle() {
+  let yanit;
+  try { yanit = await fetch("veri.json?t=" + Date.now(), { cache: "no-store" }); }
+  catch (e) { return hataGoster("Bağlantı yok. İnternet bağlantısını kontrol edip sayfayı yenileyin."); }
+  if (yanit.ok) {
+    const paket = await yanit.json();
+    const kayitli = localStorage.getItem(SIFRE_ANAHTARI);
+    if (kayitli) {
+      try { return basla(await coz(paket, kayitli)); } catch (e) { localStorage.removeItem(SIFRE_ANAHTARI); }
+    }
+    girisGoster(paket);
+    return;
+  }
+  // sifresiz surum
+  const duz = await fetch("is-akisi.md?t=" + Date.now(), { cache: "no-store" });
+  if (duz.ok) return basla(await duz.text());
+  hataGoster("Bilgiler alınamadı (" + yanit.status + ").");
+}
+function girisGoster(paket) {
+  $("giris").style.display = "flex";
+  $("sifre").focus();
+  $("girisForm").onsubmit = async (e) => {
+    e.preventDefault();
+    const s = $("sifre").value;
+    $("girisHata").textContent = "";
+    try {
+      const metin = await coz(paket, s);
+      localStorage.setItem(SIFRE_ANAHTARI, s);
+      $("giris").style.display = "none";
+      basla(metin);
+    } catch (err) { $("girisHata").textContent = "Şifre yanlış."; $("sifre").select(); }
+  };
+}
+function hataGoster(m) { $("detay").textContent = m; $("durum").textContent = m; $("durum").className = "hata"; }
+
+// ---------- cozumleme ----------
+function yeniDugum(baslik, seviye) { return { baslik, seviye, soru: "", satirlar: [], cocuklar: [], ust: null }; }
+function cozumle(metin) {
+  metin = metin.replace(/^\uFEFF/, "").replace(/<!--[\s\S]*?-->/g, "");
+  const k = yeniDugum("Ana sayfa", 0); k.soru = "Ne yapacaksınız?";
+  const deg = {}; const yigin = [k]; let degerBolumu = false;
+  for (const s of metin.split(/\r?\n/)) {
+    const h = s.match(/^(#{1,6})\s+(.+?)\s*$/);
+    if (h) {
+      const sev = h[1].length, bas = h[2].trim();
+      if (sev === 1) degerBolumu = (bas === "Değerler");
+      if (degerBolumu) continue;
+      while (yigin[yigin.length - 1].seviye >= sev) yigin.pop();
+      const ust = yigin[yigin.length - 1], d = yeniDugum(bas, sev);
+      d.ust = ust; ust.cocuklar.push(d); yigin.push(d); continue;
+    }
+    if (degerBolumu) {
+      const t = s.match(/^\s*\|(.*)\|\s*$/);
+      if (t) { const p = t[1].split("|").map(x => x.trim()); if (p.length >= 2 && p[0] && p[0] !== "Etiket" && !/^[-: ]+$/.test(p[0])) deg[p[0]] = p[1]; }
+      continue;
+    }
+    const son = yigin[yigin.length - 1];
+    const q = s.match(/^\s*Soru\s*:\s*(.+)$/);
+    if (q) { son.soru = q[1].trim(); continue; }
+    son.satirlar.push(s);
+  }
+  return { kok: k, deg };
+}
+
+// ---------- yazi ----------
+const kac = (s) => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const deger = (e) => (degerler[e] ? degerler[e] : null);
+const doldur = (m) => m.replace(/\{([A-Z0-9_]+)\}/g, (_, e) => deger(e) ?? "[" + e + " girilmedi]");
+function satir(m) {
+  return m.split(/(\*\*.+?\*\*|`[^`]+`|\{[A-Z0-9_]+\})/).map(p => {
+    if (!p) return "";
+    let x;
+    if ((x = p.match(/^\*\*(.+)\*\*$/))) return "<b>" + kac(doldur(x[1])) + "</b>";
+    if ((x = p.match(/^`(.+)`$/))) { const v = doldur(x[1]); return '<span class="kopya" title="Kopyalamak için tıklayın" data-k="' + kac(v) + '">' + kac(v) + " ⧉</span>"; }
+    if ((x = p.match(/^\{([A-Z0-9_]+)\}$/))) { const v = deger(x[1]); return v === null ? '<span class="eksik" title="Bu değer henüz girilmedi (' + x[1] + ')">girilmedi</span>' : "<b>" + kac(v) + "</b>"; }
+    return kac(p);
+  }).join("");
+}
+function icerik(satirlar) {
+  let h = "", i = 0;
+  while (i < satirlar.length) {
+    const s = satirlar[i]; let x;
+    if (/^\s*\|/.test(s)) {
+      const grup = [];
+      while (i < satirlar.length && /^\s*\|/.test(satirlar[i])) grup.push(satirlar[i++]);
+      const sat = grup.filter(g => !/^\s*\|[\s:\-|]+\|\s*$/.test(g)).map(g => g.trim().slice(1, -1).split("|").map(c => c.trim()));
+      h += "<table>" + sat.map((r, ri) => "<tr>" + r.map(c => (ri ? "<td>" : "<th>") + satir(c) + (ri ? "</td>" : "</th>")).join("") + "</tr>").join("") + "</table>";
+      continue;
+    }
+    if (/^\s*>/.test(s)) {
+      const grup = [];
+      while (i < satirlar.length && (x = satirlar[i].match(/^\s*>\s?(.*)$/))) { if (x[1].trim()) grup.push("<div>" + satir(x[1]) + "</div>"); i++; }
+      h += '<div class="uyari">' + grup.join("") + "</div>"; continue;
+    }
+    if ((x = s.match(/^\s*(\d+)[.)]\s+(.*)$/))) h += '<div class="adim"><div class="no">' + x[1] + '</div><div class="m">' + satir(x[2]) + "</div></div>";
+    else if ((x = s.match(/^(\s*)[-*]\s+(.*)$/))) h += '<div class="madde" style="margin-left:' + (4 + 22 * Math.floor(x[1].length / 2)) + 'px"><span>' + satir(x[2]) + "</span></div>";
+    else if (!s.trim()) h += '<div class="bos"></div>';
+    else h += "<div>" + satir(s.trim()) + "</div>";
+    i++;
+  }
+  return h;
+}
+
+// ---------- agac ----------
+function kolonOlustur(ust, sev) {
+  const k = document.createElement("div");
+  k.className = "kolon"; k.onizleme = null; k.sev = sev;
+  k.innerHTML = '<div class="soru">' + kac(doldur(ust.soru || "Seçin")) + "</div>";
+  for (const c of ust.cocuklar) {
+    const b = document.createElement("button");
+    b.className = "btn";
+    b.innerHTML = "<span>" + kac(doldur(c.baslik)) + '</span><span class="ok">' + (c.cocuklar.length ? "›" : "≡") + "</span>";
+    b.dugum = c;
+    b.onmouseenter = () => uzerineGelindi(k, b);
+    b.onclick = () => tiklandi(k, b);
+    k.appendChild(b);
+  }
+  return k;
+}
+function kolonBoya(k) {
+  for (const b of k.querySelectorAll(".btn")) {
+    b.classList.toggle("aktif", secili[k.sev] === b.dugum);
+    b.classList.toggle("onizleme", secili[k.sev] !== b.dugum && k.onizleme === b.dugum);
+  }
+}
+function hepsiniBoya() { for (const k of $("kolonlar").children) kolonBoya(k); }
+function kes(sev) { const ks = $("kolonlar"); while (ks.children.length > sev + 1) ks.lastChild.remove(); }
+function ac(d, sev) {
+  kes(sev);
+  if (d.cocuklar.length) $("kolonlar").appendChild(kolonOlustur(d, sev + 1));
+  detay(d);
+  $("kolonlar").scrollLeft = 99999;
+}
+function uzerineGelindi(k, b) {
+  if (secili[k.sev]) return;                // bu sutunda secim var: onizleme yok
+  if (k.onizleme !== b.dugum) { k.onizleme = b.dugum; ac(b.dugum, k.sev); }
+  kolonBoya(k);
+}
+function tiklandi(k, b) {
+  const sev = k.sev;
+  if (secili[sev] === b.dugum) { secili.length = sev; k.onizleme = b.dugum; }
+  else { secili.length = sev; secili.push(b.dugum); k.onizleme = null; }
+  ac(b.dugum, sev);
+  hepsiniBoya();
+}
+function detay(d) {
+  const el = $("detay");
+  if (!d || !d.ust) {
+    el.innerHTML = '<h2>Soldan bir iş seçin.</h2><div style="color:var(--gri)">Butonun üzerine gelince seçenekleri yanda görürsünüz. Tıklayınca seçim sabitlenir; fikrinizi değiştirirseniz başka bir butona tıklayın.</div>';
+  } else {
+    const zincir = []; let u = d.ust;
+    while (u && u.ust) { zincir.unshift(doldur(u.baslik)); u = u.ust; }
+    let h = zincir.length ? '<div class="yol">' + kac(zincir.join("  ›  ")) + "</div>" : "";
+    h += "<h2>" + kac(doldur(d.baslik)) + "</h2>" + icerik(d.satirlar);
+    if (d.cocuklar.length) h += '<div class="ipucu">Yandaki sütundan seçin: ' + kac(doldur(d.soru || "Seçin")) + "</div>";
+    else if (!d.satirlar.some(s => s.trim())) h += '<div style="color:var(--gri)">Bu bölüm henüz boş. Yusuf\'a sorun.</div>';
+    el.innerHTML = h;
+  }
+  $("detayKap").scrollTop = 0;
+}
+function basla(metin) {
+  const r = cozumle(metin);
+  kok = r.kok; degerler = r.deg; secili = [];
+  $("kolonlar").innerHTML = "";
+  $("kolonlar").appendChild(kolonOlustur(kok, 0));
+  detay(null);
+  $("durum").className = "";
+  $("durum").textContent = "Güncel bilgiler yüklendi · " + new Date().toLocaleString("tr-TR", { dateStyle: "short", timeStyle: "short" });
+}
+function geri() {
+  if (!secili.length) return;
+  const sev = secili.length - 1;
+  secili.length = sev; kes(sev);
+  $("kolonlar").children[sev].onizleme = null;
+  detay(sev > 0 ? secili[sev - 1] : null);
+  hepsiniBoya();
+}
+$("geriBtn").onclick = geri;
+$("basaBtn").onclick = () => { if (kok) basla_tekrar(); };
+function basla_tekrar() { secili = []; $("kolonlar").innerHTML = ""; $("kolonlar").appendChild(kolonOlustur(kok, 0)); detay(null); }
+document.addEventListener("keydown", (e) => { if ((e.key === "Backspace" && e.target.tagName !== "INPUT") || (e.altKey && e.key === "ArrowLeft")) { e.preventDefault(); geri(); } });
+document.addEventListener("click", async (e) => {
+  const k = e.target.closest(".kopya"); if (!k) return;
+  try { await navigator.clipboard.writeText(k.dataset.k); $("durum").className = ""; $("durum").textContent = "Kopyalandı: " + k.dataset.k; }
+  catch (err) { $("durum").textContent = "Kopyalanamadı."; }
+});
+yukle();
+</script>
+</body>
+</html>
