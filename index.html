@@ -21,8 +21,8 @@
   .dugme { border:0; border-radius:17px; padding:8px 18px; font:600 13px inherit; font-family:inherit; cursor:pointer; background:#EDEDF1; color:var(--koyu); }
   .dugme:hover { opacity:.85; }
   .dugme.kirmizi { background:var(--kirmizi); color:#fff; }
-  main { flex:1; display:flex; min-height:0; }
-  #kolonlar { display:flex; gap:22px; padding:24px 4px 24px 26px; overflow:auto; flex:0 1 auto; max-width:calc(100% - 380px); }
+  main { flex:1; display:flex; flex-direction:column; min-height:0; }
+  #kolonlar { display:flex; gap:22px; padding:22px 26px 8px; overflow-x:auto; flex:0 0 auto; }
   .kolon { width:250px; flex:0 0 250px; }
   .soru { font-size:14px; font-weight:600; color:#6E6E73; margin:0 0 12px 2px; }
   .btn { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; text-align:left;
@@ -36,7 +36,7 @@
   .btn:active { transform:translateY(2px); }
   .btn.aktif, .btn.aktif:hover { background:linear-gradient(#F2474E,#C3161D); border-color:#8E0F14; color:#fff; transform:translateY(1px); box-shadow:0 3px 14px rgba(228,30,38,.35); }
   .btn.aktif .ok { color:#fff; }
-  #detayKap { flex:1; min-width:340px; margin:20px 24px 8px 8px; background:#fff; border:1px solid #E5E5EA; border-radius:16px;
+  #detayKap { flex:1; min-height:200px; margin:4px 24px 8px; background:#fff; border:1px solid #E5E5EA; border-radius:16px;
               box-shadow:0 3px 20px rgba(0,0,0,.06); overflow:auto; }
   #detay { padding:26px 30px; max-width:900px; font-size:15px; line-height:1.5; }
   #detay h2 { font-size:26px; margin:0 0 12px; }
@@ -64,9 +64,8 @@
   #giris .dugme { width:100%; padding:11px; font-size:15px; }
   #girisHata { color:var(--kirmizi); font-size:13px; min-height:18px; margin-top:10px; }
   @media (max-width: 800px) {
-    main { flex-direction:column; overflow:auto; }
-    #kolonlar { max-width:none; flex-wrap:nowrap; }
-    #detayKap { margin:0 12px 12px; min-width:0; overflow:visible; }
+    main { overflow:auto; }
+    #detayKap { margin:4px 12px 12px; overflow:visible; flex:none; }
   }
 </style>
 </head>
@@ -259,13 +258,13 @@ function tiklandi(k, b) {
 function detay(d) {
   const el = $("detay");
   if (!d || !d.ust) {
-    el.innerHTML = '<h2>Soldan bir iş seçin.</h2><div style="color:var(--gri)">Butonun üzerine gelince seçenekleri yanda görürsünüz. Tıklayınca seçim sabitlenir; fikrinizi değiştirirseniz başka bir butona tıklayın.</div>';
+    el.innerHTML = '<h2>Yukarıdan bir iş seçin.</h2><div style="color:var(--gri)">Butonun üzerine gelince seçenekleri yan sütunda görürsünüz. Tıklayınca seçim sabitlenir; fikrinizi değiştirirseniz başka bir butona tıklayın.</div>';
   } else {
     const zincir = []; let u = d.ust;
     while (u && u.ust) { zincir.unshift(doldur(u.baslik)); u = u.ust; }
     let h = zincir.length ? '<div class="yol">' + kac(zincir.join("  ›  ")) + "</div>" : "";
     h += "<h2>" + kac(doldur(d.baslik)) + "</h2>" + icerik(d.satirlar);
-    if (d.cocuklar.length) h += '<div class="ipucu">Yandaki sütundan seçin: ' + kac(doldur(d.soru || "Seçin")) + "</div>";
+    if (d.cocuklar.length) h += '<div class="ipucu">Sonraki sütundan seçin: ' + kac(doldur(d.soru || "Seçin")) + "</div>";
     else if (!d.satirlar.some(s => s.trim())) h += '<div style="color:var(--gri)">Bu bölüm henüz boş. Yusuf\'a sorun.</div>';
     el.innerHTML = h;
   }
